@@ -88,7 +88,7 @@ class _ExpenseListScreenState extends State<ExpenseListScreen> {
 
                       var docs = snapshot.data!.docs.where((doc) {
                         var d = doc.data() as Map<String, dynamic>;
-                        bool searchMatch = (d['remark'] ?? "").toString().toLowerCase().contains(_searchQuery.toLowerCase());
+                        bool searchMatch = [d['remark'], d['category'], d['payment_method']].any((v) => (v ?? "").toString().toLowerCase().contains(_searchQuery.toLowerCase())); // SIMULATED CR-03: Search also matches category and payment method, not only remark                        
                         bool catMatch = _selectedCategory == "All" || d['category'] == _selectedCategory;
                         DateTime dt = _parseDate(d['date'] ?? "");
                         bool monthMatch = _selectedMonth == "All" || DateFormat('MMMM').format(dt) == _selectedMonth;
