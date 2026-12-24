@@ -2,7 +2,7 @@ import 'package:google_generative_ai/google_generative_ai.dart';
 
 class ChatService {
   // 1. Paste your real API Key here
-  final String _apiKey = "AIzaSyBSjReQldADTToIhUaseroah1-HXXRiSC8"; 
+  final String _apiKey = const String.fromEnvironment('GEMINI_API_KEY'); // SIMULATED CR-04: API key read from --dart-define instead of source code 
   late final GenerativeModel _model;
   late ChatSession _chatSession;
 
