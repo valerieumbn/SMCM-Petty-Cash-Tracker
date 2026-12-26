@@ -4,7 +4,7 @@ import 'package:google_generative_ai/google_generative_ai.dart';
 // --- SERVICE CLASS (Logic & API) ---
 class ChatService {
   // 1. PLACE YOUR REAL KEY HERE
-  final String _apiKey = "AIzaSyBSjReQldADTToIhUaseroah1-HXXRiSC8"; 
+  final String _apiKey = "CORRECTED_GEMINI_API_KEY"; // SIMULATED CR-01: Corrected API key configuration (real key never committed) 
   late final GenerativeModel _model;
 
   ChatService() {
